@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://scholar.google.com/citations?user=yhDdEuEAAAAJ&hl=en">Hanoona Rasheed</a><sup>1,†</sup>, <a href="https://scholar.google.com/citations?user=GJp0keYAAAAJ&hl=en">Mohammed Irfan Kurpath</a><sup>1,†</sup>, <a href="https://amazingren.github.io/">Bin Ren</a><sup>1</sup>,<br>
+  <a href="https://hanoonar.github.io/hanoonaR/">Hanoona Rasheed</a><sup>1,†</sup>, <a href="https://scholar.google.com/citations?user=GJp0keYAAAAJ&hl=en">Mohammed Irfan Kurpath</a><sup>1,†</sup>, <a href="https://amazingren.github.io/">Bin Ren</a><sup>1</sup>,<br>
   <a href="https://scholar.google.com/citations?hl=en&user=bZ3YBRcAAAAJ">Hisham Cholakkal</a><sup>1</sup>, <a href="https://sites.google.com/view/fahadkhans/home?pli=1&authuser=0">Fahad Shahbaz Khan</a><sup>1,2</sup>, <a href="https://salman-h-khan.github.io/">Salman Khan</a><sup>1,2</sup>
 </p>
 
