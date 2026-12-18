@@ -206,7 +206,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .model-strip img { width: 18px; height: 18px; opacity: .8; }
 
 /* Research questions under the hero buttons: a rail Q1 -> Q2 -> Q3, each question answered by one work (.cur = this work) */
-.story-wrap { margin: 56px auto 0; text-align: left; }
+.story-wrap { --iw: min(calc(100vw - 64px), 1320px); width: var(--iw); margin: 56px 0 0 calc((100% - var(--iw)) / 2); text-align: left; } /* as on the AutoCV-Bench page: wider than the 1180 px column */
 .story-h {
   display: flex; align-items: center; gap: 14px; max-width: 460px; margin: 0 auto 14px;
   font: 800 12.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
@@ -220,6 +220,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 }
 .story::before, .story::after { content: ""; position: absolute; top: 19px; height: 3px; border-radius: 3px; }
 .story::before { left: calc((100% - 2 * var(--g)) / 6); right: 50%; background: linear-gradient(90deg, var(--s1), var(--s2)); }
+/* Q1 -> Q2: a soft glow travels along the rail, under both nodes, fading in and out */
+.sq-flow { position: absolute; top: 19px; height: 3px; left: calc((100% - 2 * var(--g)) / 6); right: 50%; pointer-events: none; }
+.sq-flow::before { content: ""; position: absolute; top: 0; left: 0; width: 50px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7)); box-shadow: 0 0 5px 0 color-mix(in srgb, var(--s2) 25%, transparent); animation: qflow 5s cubic-bezier(.45, 0, .3, 1) infinite; }
+@keyframes qflow { 0% { left: 0; opacity: 0; } 10% { opacity: .55; } 50% { opacity: .55; } 62%, 100% { left: calc(100% - 50px); opacity: 0; } }
 .story::after { left: 50%; right: calc((100% - 2 * var(--g)) / 6); background: linear-gradient(90deg, color-mix(in srgb, var(--s2) 50%, var(--line-2)), color-mix(in srgb, var(--s3) 50%, var(--line-2))); } /* muted: the future step should not draw attention */
 .sq-item { --sc: var(--s1); position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .sq-item.s2 { --sc: var(--s2); } .sq-item.s3 { --sc: var(--s3); }
@@ -241,8 +245,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .sq-q { position: relative; margin: 0; padding-right: 30px; font: 700 16px/1.32 var(--display); color: var(--ink); text-wrap: pretty; }
 .sq-a {
   position: relative; margin: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px;
-  padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--sc) 22%, var(--line)); font-size: 15px; line-height: 1.4;
+  padding-top: 10px; font-size: 15px; line-height: 1.4;
 }
+.sq-a::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sc) 26%, transparent) 18%, color-mix(in srgb, var(--sc) 26%, transparent) 82%, transparent); } /* soft divider */
 .sq-a b { white-space: nowrap; }
 .sq-a a { display: inline-flex; align-items: center; gap: 5px; color: var(--sc); }
 .sq-a a svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
@@ -267,15 +272,31 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .s3 .sq-tag { background: transparent; border: 1px dashed color-mix(in srgb, var(--sc) 55%, transparent); }
 @media (max-width: 1199px) { .qbr { display: none; } } /* the two-line question breaks only where the cards are wide */
 @media (max-width: 960px) {
-  .story-wrap { max-width: 560px; }
+  .story-wrap { --iw: 100%; margin-left: 0; margin-inline: auto; max-width: 560px; }
   .story { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
-  .story::before, .story::after { display: none; }
+  .story::before, .story::after, .sq-flow { display: none; }
   .sq-item { flex-direction: row; align-items: flex-start; }
   .sq-item:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 44px; bottom: -16px; width: 3px; border-radius: 3px; background: linear-gradient(180deg, var(--s1), var(--s2)); }
   .sq-item.s2::after { background: linear-gradient(180deg, color-mix(in srgb, var(--s2) 50%, var(--line-2)), color-mix(in srgb, var(--s3) 50%, var(--line-2))); }
   .cur .sq-node { margin: -3px -3px 0; }
 }
-@media (prefers-reduced-motion: reduce) { .cur .sq-node::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cur .sq-node::after { animation: none; } .sq-flow { display: none; } }
+/* phones: a compact rail (as on the AutoCV-Bench page) */
+@media (max-width: 640px) {
+  .story-wrap { margin-top: 52px; }
+  .story-h { margin-bottom: 14px; font-size: 11px; letter-spacing: .14em; }
+  .story { row-gap: 12px; }
+  .sq-item { gap: 10px; }
+  .sq-node { width: 30px; height: 30px; font-size: 11.5px; }
+  .cur .sq-node { width: 34px; height: 34px; margin: -2px -2px 0; font-size: 12.5px; }
+  .sq-item:not(:last-child)::after { left: 14px; top: 32px; bottom: -12px; width: 2px; }
+  .sq { gap: 8px; padding: 12px 14px 10px; border-radius: 14px; }
+  .sq::before { display: none; }
+  .sq-q { padding-right: 0; font-size: 14.5px; line-height: 1.32; }
+  .sq-a { padding-top: 8px; font-size: 13.5px; }
+  .cur .sq-a b { font-size: 15px; }
+  .sq-tag { padding: 2px 9px; font-size: 10.5px; }
+}
 
 /* Sections ---------------------------------------------------------------- */
 .section { padding: 56px 0; }
